@@ -96,6 +96,22 @@ const removeShortsNodes = (root = document) => {
     if (text && text.includes("shorts")) hideNode(sec);
   });
 
+  // Watch-page right-rail "Shorts" shelves that may not use grid-shelf-view-model
+  // (e.g. sections inside #secondary / #related with a Shorts header and shorts-style items)
+  $all("ytd-item-section-renderer, ytd-shelf-renderer", scope).forEach(
+    (sec) => {
+      const text = (sec.innerText || "").toLowerCase();
+      if (!text || !text.includes("shorts")) return;
+      if (
+        sec.querySelector(
+          'a[href*="/shorts/"], ytd-reel-shelf-renderer, ytm-shorts-lockup-view-model'
+        )
+      ) {
+        hideNode(sec);
+      }
+    }
+  );
+
   // left sidebar "Shorts" buttons (full and mini guides)
   // Mini guide: anchors that actually navigate to /shorts
   $all('ytd-mini-guide-entry-renderer a[href^="/shorts"]', scope).forEach(
